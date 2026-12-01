@@ -1,5 +1,11 @@
+//#define USE_TITLE_ICON 
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_opengl.h>
+
+#ifdef USE_TITLE_ICON
+#include <SDL3_image/SDL_image.h>
+#endif
 #include <iostream> // std::cout
 #include "settings.h"
 #include "dashboard.h"
@@ -23,7 +29,17 @@ int main(int argc, char* argv[]) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
     // 3.  Create Window 
-    SDL_Window* window = SDL_CreateWindow("C++ Project", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+    SDL_Window* window = SDL_CreateWindow("Cafe Noir Customer Management App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+    SDL_SetWindowMinimumSize(window, 1280, 780);
+
+#ifdef USE_TITLE_ICON
+    SDL_Surface* icon = IMG_Load("assets/Pizza_64.png");
+    if (icon) {
+        SDL_SetWindowIcon(window, icon);
+        SDL_DestroySurface(icon);
+    }
+#endif // USE_TITLE_ICON
+
     if (!window) {
         std::cout << "Window Creation Failed: " << SDL_GetError() << std::endl;
         SDL_Quit();
@@ -57,35 +73,6 @@ int main(int argc, char* argv[]) {
         std::cout << "Fonts Cannot be Loaded" << std::endl;
         return EXIT_FAILURE;
     }
-    //Global::gBoldFont = io.Fonts->AddFontFromFileTTF(
-    //    "fonts/georgiab.ttf",
-    //    16.0f
-    //);
-
-    //if (Global::gBoldFont == nullptr)
-    //{
-    //    std::cout << "Georgia Bold Font Loading Failed!" << std::endl;
-    //    return -1;
-    //}
-    //else
-    //{
-    //    std::cout << "Georgia Bold Font Loaded Successfully!" << std::endl;
-    //}
-
-    //Global::numFont = io.Fonts->AddFontFromFileTTF(
-    //    "fonts/segoeui.ttf",
-    //    18.0f
-    //);
-
-    //if (Global::numFont == nullptr)
-    //{
-    //    std::cout << "Segoe UI Number Font Loading Failed!" << std::endl;
-    //    return -1;
-    //}
-    //else
-    //{
-    //    std::cout << "Segoe UI Number Font Loaded Successfully!" << std::endl;
-    //}
 
     Settings::SetupCoffeeTheme();
 

@@ -6,20 +6,18 @@ inline FILE* filePtr = NULL;
 bool openFile()
 {
     char line[MAX_LINE];
-    int status;
     errno_t err = fopen_s(&filePtr, "data.csv", "a+");
 
     if (err != 0 && filePtr == NULL)
     {
         perror("Failed to open file");
-        return EXIT_FAILURE;
+        return false;
     }
 
 
     if (fgets(line, sizeof(line), filePtr) == NULL) {
         fclose(filePtr);
-        status = false; // Empty file or read error
-        return EXIT_FAILURE;
+        return false;// Empty file or read error
     }
 
     line[strcspn(line, "\r\n")] = '\0';
@@ -27,8 +25,7 @@ bool openFile()
     if (strcmp(line, "ZipCode,Age,Items") != 0) {
         printf("Invalid CSV header: `%s`\n", line);
         fclose(filePtr);
-        status = false;
-        return EXIT_FAILURE;
+        return false;
     }
 
     return true;
