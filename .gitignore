@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Visual Studio project files
 *.slnx
 *.vcxproj
@@ -25,4 +26,32 @@ Cafe Noir/
 x64/
 fonts/
 assets/
+=======
+# Visual Studio project files
+*.slnx
+*.vcxproj
+*.filters
+*.user
+
+# imgui files
+imgui.ini
+imconfig.h
+imgui.cpp
+imgui.h
+imgui_demo.cpp
+imgui_draw.cpp
+imgui_internal.h
+imgui_tables.cpp
+imgui_widgets.cpp
+imstb_rectpack.cpp
+imstb_rectpack.h
+imstb_textedit.h
+imstb_truetype.h
+
+
+# Directories
+Cafe Noir/
+x64/
+fonts/
+>>>>>>> 5d6f16cdf0cc3998a2784e7be5dc0ef38fff8b9c
 backends/
