@@ -1,3 +1,4 @@
+
 #include "dataTable.h"
 #include "settings.h"
 
@@ -10,6 +11,7 @@ void Load_dataTable()
 	ImGui::SetWindowFontScale(1.35f);
 	ImGui::PushFont(Global::gBoldFont);
 	ImGui::Text("Data Table");
+	ImGui::SetCursorPosY(ImGui::GetCursorPosY() + 10.0f);
 	ImGui::PopFont();
 
 	RenderDataTable();

@@ -17,7 +17,8 @@ bool openFile()
 
     if (fgets(line, sizeof(line), filePtr) == NULL) {
         fclose(filePtr);
-        return false;// Empty file or read error
+        perror("Empty file or read error");
+        return false;
     }
 
     line[strcspn(line, "\r\n")] = '\0';

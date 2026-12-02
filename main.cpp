@@ -1,4 +1,4 @@
-//#define USE_TITLE_ICON 
+#define USE_TITLE_ICON
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_opengl.h>
@@ -12,6 +12,7 @@
 #include "analytics.h"
 #include "records.h"
 
+#include "implot.h"
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
 #include "imgui_impl_opengl3.h"
@@ -29,11 +30,11 @@ int main(int argc, char* argv[]) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
     // 3.  Create Window 
-    SDL_Window* window = SDL_CreateWindow("Cafe Noir Customer Management App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+    SDL_Window* window = SDL_CreateWindow("Cafe Noir Market Research App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
     SDL_SetWindowMinimumSize(window, 1280, 780);
 
 #ifdef USE_TITLE_ICON
-    SDL_Surface* icon = IMG_Load("assets/Pizza_64.png");
+    SDL_Surface* icon = IMG_Load("assets/hot-coffee.png");
     if (icon) {
         SDL_SetWindowIcon(window, icon);
         SDL_DestroySurface(icon);
@@ -47,6 +48,7 @@ int main(int argc, char* argv[]) {
     }
 
     SDL_GLContext gl_context = SDL_GL_CreateContext(window);
+    ImPlot::CreateContext();
     if (!gl_context) {
         std::cout << "OpenGL Context Creation Failed: " << SDL_GetError() << std::endl;
         SDL_DestroyWindow(window);
@@ -241,6 +243,7 @@ int main(int argc, char* argv[]) {
             Load_settingsPage();
 
         ImGui::End();
+
         
         // Rendering
         ImGui::Render();
@@ -255,6 +258,7 @@ int main(int argc, char* argv[]) {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplSDL3_Shutdown();
     ImGui::DestroyContext();
+    ImPlot::DestroyContext();
 
     SDL_GL_DestroyContext(gl_context);
     SDL_DestroyWindow(window);

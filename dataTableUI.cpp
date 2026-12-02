@@ -1,3 +1,4 @@
+
 #pragma once
 #include "dataTableUI.h"
 #include "settings.h"
@@ -15,7 +16,7 @@ void RenderDataTable()
 	const float TEXT_BASE_HEIGHT = ImGui::GetTextLineHeightWithSpacing();
 	const int rowsCount = Global::customerCount;
 	const int columnsCount = 4;
-	const int rowsToDisplay = 8;
+	const int rowsToDisplay = 6;
 	const ImU32 bg_color = ImGui::GetColorU32(ImVec4(0.78f, 0.70f, 0.62f, 1.0f)); // fix Hard-coded color
 	static ImVec2 outer_size = ImVec2(0.0f, TEXT_BASE_HEIGHT * rowsToDisplay);
 	ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, CellPadding);
@@ -23,6 +24,7 @@ void RenderDataTable()
 	if (ImGui::BeginTable("data table", columnsCount, table_flags, ImVec2(0.0f, getTableHeight(TEXT_BASE_HEIGHT, rowsToDisplay))))
 	{
 		// Table Headers
+		ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0.70f, 0.65f, 0.60f, 1.0f)); // fix Hard-coded color instead of global
 		ImGui::TableSetupColumn("#", ImGuiTableColumnFlags_WidthFixed, 40.0f);
 
 		ImGui::TableSetupColumn("ZIP Code");
@@ -37,7 +39,7 @@ void RenderDataTable()
 			alignCenter(columnName);
 			ImGui::TableHeader(columnName);
 		}
-
+		ImGui::PopStyleColor();
 		for (int row = 0; row < rowsCount; row++)
 		{
 			ImGui::TableNextRow();

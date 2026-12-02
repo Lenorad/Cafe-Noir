@@ -1,3 +1,4 @@
+
 #include "settings.h"
 #include "csvIO.h"
 
@@ -90,6 +91,13 @@ namespace Settings {
 
 		colors[ImGuiCol_ScrollbarGrab] =
 			ImVec4(0.55f, 0.35f, 0.22f, 1.0f);
+
+		// Axis Grid
+		colors[ImPlotCol_PlotBg] = 
+			ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
+		//colors[ImPlotCol_LegendText] = ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
+		//colors[ImPlotCol_InlayText] = ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
+		//colors[ImPlotCol_PlotBorder] = ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
 	}
 
 	bool Load_fonts(ImGuiIO& io)
