@@ -95,7 +95,7 @@ namespace Settings {
 	bool Load_fonts(ImGuiIO& io)
 	{
 		Global::gBoldFont = io.Fonts->AddFontFromFileTTF(
-			"fonts/georgiab.ttf",
+			"CafeNoir1/Fonts/georgiab.ttf",
 			16.0f
 		);
 
@@ -110,7 +110,7 @@ namespace Settings {
 		}
 
 		Global::numFont = io.Fonts->AddFontFromFileTTF(
-			"fonts/segoeui.ttf",
+			"CafeNoir1/Fonts/segoeui.ttf",
 			18.0f
 		);
 

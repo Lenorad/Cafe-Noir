@@ -6,7 +6,7 @@ inline FILE* filePtr = NULL;
 bool openFile()
 {
     char line[MAX_LINE];
-    errno_t err = fopen_s(&filePtr, "data.csv", "a+");
+    errno_t err = fopen_s(&filePtr, "CafeNoir1/data.csv", "a+");
 
     if (err != 0 && filePtr == NULL)
     {
@@ -17,7 +17,7 @@ bool openFile()
 
     if (fgets(line, sizeof(line), filePtr) == NULL) {
         fclose(filePtr);
-        return false;// Empty file or read error
+        return false;
     }
 
     line[strcspn(line, "\r\n")] = '\0';
@@ -42,7 +42,7 @@ int getNumOfCustomer()
     int num = 0;
 
     // get to the start of the file and ignore the first line
-    rewind(filePtr);
+   
     while ((ch = fgetc(filePtr)) != '\n' && ch != EOF); 
 
     while (!feof(filePtr))
