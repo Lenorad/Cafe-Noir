@@ -12,6 +12,7 @@ void RenderCustomerInput(Customer customers[], int& customerCount)
     static std::string message = "";
     static bool hasError = false;
     static bool sessionEnded = false;
+    static bool firstFocus = true;
 
     // Customer Information Card
     ImGui::PushStyleVar(
@@ -27,6 +28,11 @@ void RenderCustomerInput(Customer customers[], int& customerCount)
 
     if (!sessionEnded)
     {
+        if (firstFocus)
+        {
+            ImGui::SetKeyboardFocusHere();
+            firstFocus = false;
+        }
         // ZIP CODE
         ImGui::SetWindowFontScale(1.0f);
         ImGui::Text("ZIP Code");
@@ -97,8 +103,6 @@ void RenderCustomerInput(Customer customers[], int& customerCount)
         );
 
         if (Global::numFont) ImGui::PopFont();
-
-        ImGui::PopItemWidth();
         
         ImGui::Dummy(ImVec2(0, 4));
 
@@ -116,8 +120,9 @@ void RenderCustomerInput(Customer customers[], int& customerCount)
 
             if (zipCode == 0)
             {
-                message = "Session ended!";
+                message = "";
                 sessionEnded = true;
+                hasError = false;
             }
             else if (AddCustomer(
                 customers,
@@ -198,14 +203,14 @@ void RenderCustomerInput(Customer customers[], int& customerCount)
                 ImVec2(0, 50),
                 true
             );
-            ImGui::SetWindowFontScale(1.3f);
+            ImGui::SetWindowFontScale(1.05f);
 
             ImGui::TextColored(
                 ImVec4(0.75f, 0.1f, 0.1f, 1.0f),
                 "%s",
                 message.c_str()
             );
-            ImGui::SetWindowFontScale(1.3f);
+            ImGui::SetWindowFontScale(1.05f);
 
             ImGui::EndChild();
 
@@ -223,14 +228,14 @@ void RenderCustomerInput(Customer customers[], int& customerCount)
                 ImVec2(0, 50),
                 true
             );
-            ImGui::SetWindowFontScale(1.3f);
+            ImGui::SetWindowFontScale(1.15f);
 
             ImGui::TextColored(
                 ImVec4(0.05f, 0.45f, 0.15f, 1.0f),
                 "%s",
                 message.c_str()
             );
-            ImGui::SetWindowFontScale(1.3f);
+            ImGui::SetWindowFontScale(1.15f);
 
             ImGui::EndChild();
 

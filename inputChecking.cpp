@@ -20,7 +20,7 @@ bool AddCustomer(
     // Validate ZIP Code
     if (zipCode < 10000 || zipCode > 99999)
     {
-        message = "ZIP Code must be exactly FIVE digits.";
+        message = "ZIP Code must be exactly 5 digits.";
         return false;
     }
    
