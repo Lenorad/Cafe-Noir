@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
     SDL_Window* window = SDL_CreateWindow("Cafe Noir Market Research App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
     SDL_SetWindowMinimumSize(window, 1280, 780);
 
-    SDL_Surface* icon = SDL_LoadBMP(R"(C:\Users\MSI 15\Documents\CafeNoir1\CafeNoir1\Fonts\coffee-cup.bmp)");
+    SDL_Surface* icon = SDL_LoadBMP(R"(assets\coffee-cup.bmp)");
     if (icon) {
         SDL_SetWindowIcon(window, icon);
         SDL_DestroySurface(icon);
