@@ -16,12 +16,13 @@ void Load_dashboardPage()
     {
         ImGui::TableSetupColumn("first column", ImGuiTableColumnFlags_WidthFixed, ImGui::GetContentRegionAvail().x * 0.36f);
         ImGui::TableNextRow();
-        
         ImGui::TableSetColumnIndex(0);
+
         Load_inputPanel();
 
         ImGui::TableSetColumnIndex(1);
         ImGui::Indent(paddingX);
+
         Load_dataTable();
 
         ImGui::SetCursorPosY(ImGui::GetCursorPosY() + 20.0f);

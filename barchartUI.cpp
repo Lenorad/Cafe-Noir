@@ -12,8 +12,6 @@ void RenderBarchart()
 	static ImPlotFlags plot_flags = ImPlotFlags_NoMouseText | ImPlotFlags_NoInputs;
 	static ImPlotAxisFlags axis_flags = ImPlotAxisFlags_NoDecorations | ImPlotAxisFlags_NoTickMarks;
 
-	static ImVec4 grid_bg = {0.92f, 0.95f, 0.95f, 1.00f};
-
 	static int zip[2] = { 5, 7 };
 	static int age[2] = { 7, 5 };
 	const double x_min = 0.5;
@@ -22,10 +20,11 @@ void RenderBarchart()
 
 	ImVec2 graph_sz = { ImGui::GetContentRegionAvail().x * 0.5f, ImGui::GetContentRegionAvail().y * 0.75f };
 
-	ImGui::PushStyleColor(ImPlotCol_LegendText, grid_bg);
-	//ImGui::PushStyleColor(ImPlotCol_InlayText, ImGui::GetStyleColorVec4(ImPlotCol_InlayText));
+	ImGui::PushStyleColor(ImPlotCol_LegendText, ImGui::GetStyleColorVec4(ImPlotCol_PlotBg));
 	ImGui::PushStyleColor(ImPlotCol_PlotBorder, ImGui::GetStyleColorVec4(ImPlotCol_InlayText));
+	ImGui::PushStyleColor(ImPlotCol_LegendText, ImGui::GetStyleColorVec4(ImPlotCol_InlayText));
 
+	ImGui::SetWindowFontScale(1.2f);
 	if (ImPlot::BeginPlot("Zip Comparison", graph_sz, plot_flags)) {
 		ImPlot::SetupAxes("X", "Y", axis_flags, axis_flags);
 
@@ -60,5 +59,5 @@ void RenderBarchart()
 		ImPlot::EndPlot();
 	}
 
-	ImGui::PopStyleColor(2);
+	ImGui::PopStyleColor(3);
 }

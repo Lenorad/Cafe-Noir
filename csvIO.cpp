@@ -14,7 +14,6 @@ bool openFile()
         return false;
     }
 
-
     if (fgets(line, sizeof(line), filePtr) == NULL) {
         fclose(filePtr);
         perror("Empty file or read error");
@@ -28,9 +27,9 @@ bool openFile()
         fclose(filePtr);
         return false;
     }
-
     return true;
 }
+
 void closeFile() { 
     fclose(filePtr);
     filePtr = NULL;
@@ -48,7 +47,7 @@ int getNumOfCustomer()
 
     while (!feof(filePtr))
     {
-      fscanf_s(filePtr, "%d,%d,%d\n", &dum, &dum, &dum);// Suppressed unsed return value warning
+      fscanf_s(filePtr, "%d,%d,%d\n", &dum, &dum, &dum);
        num++;
     }
     return num;
@@ -65,7 +64,7 @@ Customer readData(int index)
 
     while (!feof(filePtr))
     {
-        fscanf_s(filePtr, "%d,%d,%d\n", &zipcode, &age, &items);// Suppressed unsed return value warning
+        fscanf_s(filePtr, "%d,%d,%d\n", &zipcode, &age, &items);
         if (index == n)
         {
             return {zipcode, age, items};

@@ -3,4 +3,4 @@
 #include "inputPanelUI.h"
 #include "inputChecking.h"
 
-bool Load_inputPanel();
+void Load_inputPanel();

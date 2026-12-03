@@ -1,4 +1,3 @@
-
 #include "settings.h"
 #include "csvIO.h"
 
@@ -69,7 +68,7 @@ namespace Settings {
 			ImVec4(0.52f, 0.29f, 0.12f, 1.0f);
 
 		colors[ImGuiCol_ButtonActive] =
-			ImVec4(0.38f, 0.18f, 0.06f, 1.0f);
+			ImVec4(0.35f, 0.15f, 0.05f, 1.0f);
 
 		// Borders and separators
 		colors[ImGuiCol_Border] =
@@ -92,18 +91,15 @@ namespace Settings {
 		colors[ImGuiCol_ScrollbarGrab] =
 			ImVec4(0.55f, 0.35f, 0.22f, 1.0f);
 
-		// Axis Grid
-		colors[ImPlotCol_PlotBg] = 
-			ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
-		//colors[ImPlotCol_LegendText] = ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
-		//colors[ImPlotCol_InlayText] = ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
-		//colors[ImPlotCol_PlotBorder] = ImVec4(0.92f, 0.95f, 0.95f, 1.00f);
+		// Input Text Cursor
+		colors[ImGuiCol_InputTextCursor] =
+			ImVec4(0.55f, 0.35f, 0.22f, 1.0f);
 	}
 
 	bool Load_fonts(ImGuiIO& io)
 	{
 		Global::gBoldFont = io.Fonts->AddFontFromFileTTF(
-			"CafeNoir1/Fonts/georgiab.ttf",
+			"fonts/georgiab.ttf",
 			16.0f
 		);
 
@@ -118,7 +114,7 @@ namespace Settings {
 		}
 
 		Global::numFont = io.Fonts->AddFontFromFileTTF(
-			"CafeNoir1/Fonts/segoeui.ttf",
+			"fonts/segoeui.ttf",
 			18.0f
 		);
 

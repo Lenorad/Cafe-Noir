@@ -1,4 +1,3 @@
-
 #pragma once
 #include "dataTableUI.h"
 #include "settings.h"
@@ -18,13 +17,12 @@ void RenderDataTable()
 	const int columnsCount = 4;
 	const int rowsToDisplay = 6;
 	const ImU32 bg_color = ImGui::GetColorU32(ImVec4(0.78f, 0.70f, 0.62f, 1.0f)); // fix Hard-coded color
-	static ImVec2 outer_size = ImVec2(0.0f, TEXT_BASE_HEIGHT * rowsToDisplay);
 	ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, CellPadding);
 
 	if (ImGui::BeginTable("data table", columnsCount, table_flags, ImVec2(0.0f, getTableHeight(TEXT_BASE_HEIGHT, rowsToDisplay))))
 	{
 		// Table Headers
-		ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0.70f, 0.65f, 0.60f, 1.0f)); // fix Hard-coded color instead of global
+		ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImGui::GetStyleColorVec4(ImGuiCol_Button)); // Creamy color
 		ImGui::TableSetupColumn("#", ImGuiTableColumnFlags_WidthFixed, 40.0f);
 
 		ImGui::TableSetupColumn("ZIP Code");
@@ -40,6 +38,7 @@ void RenderDataTable()
 			ImGui::TableHeader(columnName);
 		}
 		ImGui::PopStyleColor();
+		ImGui::PushFont(Global::numFont);
 		for (int row = 0; row < rowsCount; row++)
 		{
 			ImGui::TableNextRow();
@@ -64,7 +63,7 @@ void RenderDataTable()
 			alignCenter(Global::customers[row].items > 9 ? "##" : "#");
 			ImGui::Text("%d", Global::customers[row].items);
 		}
-
+		ImGui::PopFont();
 		ImGui::EndTable();
 	}
 	ImGui::PopStyleVar();
@@ -81,5 +80,5 @@ void alignCenter(const char text[])
 
 float getTableHeight(float baseHeight, int minRows)
 {
-	return (baseHeight - 7) * IM_MIN(Global::customerCount, minRows) + 30;
+	return (baseHeight - 7) * IM_MIN(Global::customerCount, minRows) + 30; // why number 7? you might ask. i dont know either.... That's why it's named MAGIC NUMBER
 }
