@@ -12,6 +12,7 @@ void RenderDataTable()
 {
 	static ImGuiTableFlags table_flags = ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg;
 	static ImVec2 CellPadding(5.0f, 5.0f);
+	ImGui::PushFont(Global::numFont);
 	const float TEXT_BASE_HEIGHT = ImGui::GetTextLineHeightWithSpacing();
 	const int rowsCount = Global::customerCount;
 	const int columnsCount = 4;
@@ -22,9 +23,9 @@ void RenderDataTable()
 	if (ImGui::BeginTable("data table", columnsCount, table_flags, ImVec2(0.0f, getTableHeight(TEXT_BASE_HEIGHT, rowsToDisplay))))
 	{
 		// Table Headers
+		ImGui::PushFont(Global::gBoldFont);
 		ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImGui::GetStyleColorVec4(ImGuiCol_Button)); // Creamy color
 		ImGui::TableSetupColumn("#", ImGuiTableColumnFlags_WidthFixed, 40.0f);
-
 		ImGui::TableSetupColumn("ZIP Code");
 		ImGui::TableSetupColumn("Age");
 		ImGui::TableSetupColumn("Items");
@@ -37,8 +38,8 @@ void RenderDataTable()
 			alignCenter(columnName);
 			ImGui::TableHeader(columnName);
 		}
+		ImGui::PopFont();
 		ImGui::PopStyleColor();
-		ImGui::PushFont(Global::numFont);
 		for (int row = 0; row < rowsCount; row++)
 		{
 			ImGui::TableNextRow();

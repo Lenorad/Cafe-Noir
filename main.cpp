@@ -1,11 +1,5 @@
-#define USE_TITLE_ICON
-
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_opengl.h>
-
-#ifdef USE_TITLE_ICON
-#include <SDL3_image/SDL_image.h>
-#endif
 
 #include <iostream> // std::cout
 #include "settings.h"
@@ -32,13 +26,11 @@ int main(int argc, char* argv[]) {
 	SDL_Window* window = SDL_CreateWindow("Cafe Noir Market Research App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 	SDL_SetWindowMinimumSize(window, 1280, 780);
 
-#ifdef USE_TITLE_ICON
-	SDL_Surface* icon = IMG_Load("assets/hot-coffee.png");
-	if (icon) {
-		SDL_SetWindowIcon(window, icon);
-		SDL_DestroySurface(icon);
-	}
-#endif // USE_TITLE_ICON
+    SDL_Surface* icon = SDL_LoadBMP(R"(assets\coffee-cup.bmp)");
+    if (icon) {
+        SDL_SetWindowIcon(window, icon);
+        SDL_DestroySurface(icon);
+    }
 
 	if (!window) {
 		std::cout << "Window Creation Failed: " << SDL_GetError() << std::endl;
