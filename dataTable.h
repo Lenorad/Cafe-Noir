@@ -2,6 +2,7 @@
 #include "csvIO.h"
 #include "dataTableUI.h"
 
-extern float tableAvailRegY;
+extern float tableAvailRegY
+;
 
 void Load_dataTable();

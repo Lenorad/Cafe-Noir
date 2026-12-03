@@ -1,17 +1,13 @@
-//#define USE_TITLE_ICON 
-
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_opengl.h>
 
-#ifdef USE_TITLE_ICON
-#include <SDL3_image/SDL_image.h>
-#endif
 #include <iostream> // std::cout
 #include "settings.h"
 #include "dashboard.h"
 #include "analytics.h"
 #include "records.h"
 
+#include "implot.h"
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
 #include "imgui_impl_opengl3.h"
@@ -29,9 +25,8 @@ int main(int argc, char* argv[]) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
     // 3.  Create Window 
-    SDL_Window* window = SDL_CreateWindow("Cafe Noir Customer Management App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+    SDL_Window* window = SDL_CreateWindow("Cafe Noir Market Research App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
     SDL_SetWindowMinimumSize(window, 1280, 780);
-
 
     SDL_Surface* icon = SDL_LoadBMP(R"(C:\Users\MSI 15\Documents\CafeNoir1\CafeNoir1\Fonts\coffee-cup.bmp)");
     if (icon) {
@@ -46,6 +41,7 @@ int main(int argc, char* argv[]) {
     }
 
     SDL_GLContext gl_context = SDL_GL_CreateContext(window);
+    ImPlot::CreateContext();
     if (!gl_context) {
         std::cout << "OpenGL Context Creation Failed: " << SDL_GetError() << std::endl;
         SDL_DestroyWindow(window);
@@ -67,7 +63,7 @@ int main(int argc, char* argv[]) {
     {
         std::cout << "Fonts Loaded Succefully!" << std::endl;
     }
-    else 
+    else
     {
         std::cout << "Fonts Cannot be Loaded" << std::endl;
         return EXIT_FAILURE;
@@ -240,7 +236,8 @@ int main(int argc, char* argv[]) {
             Load_settingsPage();
 
         ImGui::End();
-        
+
+
         // Rendering
         ImGui::Render();
         glViewport(0, 0, (int)io.DisplaySize.x, (int)io.DisplaySize.y);
@@ -254,6 +251,7 @@ int main(int argc, char* argv[]) {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplSDL3_Shutdown();
     ImGui::DestroyContext();
+    ImPlot::DestroyContext();
 
     SDL_GL_DestroyContext(gl_context);
     SDL_DestroyWindow(window);
