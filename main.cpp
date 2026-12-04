@@ -1,5 +1,17 @@
+#define STB_IMAGE_IMPLEMENTATION
+//#define BMP_REMOVE_BG // COLOR #222222 is set as transparent
+
+#ifdef BMP_REMOVE_BG
+#define BG_COL 34
+#endif
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_opengl.h>
+
+#ifdef STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+#endif
+
 
 #include <iostream> // std::cout
 #include "settings.h"
@@ -26,11 +38,31 @@ int main(int argc, char* argv[]) {
 	SDL_Window* window = SDL_CreateWindow("Cafe Noir Market Research App", 1280, 780, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 	SDL_SetWindowMinimumSize(window, 1280, 780);
 
-    SDL_Surface* icon = SDL_LoadBMP(R"(assets\coffee-cup.bmp)");
-    if (icon) {
-        SDL_SetWindowIcon(window, icon);
-        SDL_DestroySurface(icon);
+#ifdef STB_IMAGE_IMPLEMENTATION
+	int icon_width, icon_height, channels;
+	unsigned char* pixels = stbi_load("assets/coffee-cup.png", &icon_width, &icon_height, &channels, 4);
+	if (pixels) {
+		SDL_Surface* icon = SDL_CreateSurfaceFrom(icon_width, icon_height, SDL_PIXELFORMAT_RGBA32, pixels, icon_width * 4);
+		if (icon) {
+			SDL_SetWindowIcon(window, icon);
+			SDL_DestroySurface(icon);
+		}
+		stbi_image_free(pixels);
     }
+#else
+	SDL_Surface* icon = SDL_LoadBMP("assets/coffee-cup.bmp");
+#ifdef BMP_REMOVE_BG
+	const SDL_PixelFormatDetails* fmt = SDL_GetPixelFormatDetails(icon->format);
+	if (fmt) {
+		Uint32 key = SDL_MapRGB(fmt, nullptr, BG_COL, BG_COL, BG_COL);
+		SDL_SetSurfaceColorKey(icon, true, key);
+	}
+#endif
+	if (icon) {
+		SDL_SetWindowIcon(window, icon);
+		SDL_DestroySurface(icon);
+	}
+#endif
 
 	if (!window) {
 		std::cout << "Window Creation Failed: " << SDL_GetError() << std::endl;
